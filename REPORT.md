@@ -286,7 +286,7 @@ COMMIT;
 
 ### Тест 1: Демонстрация проблемы (READ COMMITTED, pay_order_unsafe)
 
-```
+---```
 РЕЗУЛЬТАТЫ UNSAFE-ОПЛАТЫ:
   Попытка 1: УСПЕХ — {'order_id': '66c920dd-45c9-4caf-8ed3-f68d27f90af2', 'status': 'paid'}
   Попытка 2: ОШИБКА — Order 66c920dd-45c9-4caf-8ed3-f68d27f90af2 is already paid
@@ -304,11 +304,11 @@ app/tests/test_concurrent_payment_unsafe.py::test_concurrent_payment_unsafe_both
 Успешных оплат: 1, ошибок: 1
 Это подтверждает, что проблема — в race condition, а не в ошибках.
 PASSED
-```
+---```
 
 ### Тест 2: Решение проблемы (REPEATABLE READ + FOR UPDATE, pay_order_safe)
 
-```
+---```
 РЕЗУЛЬТАТЫ SAFE-ОПЛАТЫ:
   Попытка 1: УСПЕХ — {'order_id': '784cd261-d820-4d68-aa0f-5349a364f11f', 'status': 'paid'}
   Попытка 2: ОТКЛОНЕНА — OrderAlreadyPaidError: Order 784cd261-d820-4d68-aa0f-5349a364f11f is already paid
@@ -333,7 +333,7 @@ app/tests/test_concurrent_payment_safe.py::test_concurrent_payment_safe_multiple
   Успешных: 2 / 2
   FOR UPDATE блокирует только строку, а не всю таблицу!
 ✅ PASSED
-```
+---```
 
 
 
